@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sergio Nicolás Bravo — Terminal Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💻</text></svg>">
+</head>
+<body>
+  <!-- Scanline overlay -->
+  <div class="scanlines"></div>
+
+  <!-- Boot sequence -->
+  <div id="boot-screen" class="boot-screen">
+    <div class="boot-text" id="boot-text"></div>
+  </div>
+
+  <!-- Main terminal -->
+  <div id="terminal-container" class="terminal-container hidden">
+    <!-- Window chrome -->
+    <div class="window-bar">
+      <div class="window-buttons">
+        <span class="btn-close"></span>
+        <span class="btn-minimize"></span>
+        <span class="btn-maximize"></span>
+      </div>
+      <div class="window-title">sergio@portfolio:~</div>
+      <div class="window-spacer"></div>
+    </div>
+
+    <!-- Tab bar -->
+    <div class="tab-bar">
+      <button class="tab active" data-section="about">about.sh</button>
+      <button class="tab" data-section="experience">experience.log</button>
+      <button class="tab" data-section="education">education.dat</button>
+      <button class="tab" data-section="skills">skills.conf</button>
+      <button class="tab" data-section="certs">certs.gpg</button>
+      <button class="tab" data-section="contact">contact.sh</button>
+    </div>
+
+    <!-- Terminal body -->
+    <div class="terminal-body" id="terminal-body">
+      <div class="terminal-output" id="terminal-output">
+        <!-- ASCII art header -->
+        <pre class="ascii-art" id="ascii-header">
+ ███████╗███████╗██████╗  ██████╗ ██╗ ██████╗ 
+ ██╔════╝██╔════╝██╔══██╗██╔════╝ ██║██╔═══██╗
+ ███████╗█████╗  ██████╔╝██║  ███╗██║██║   ██║
+ ╚════██║██╔══╝  ██╔══██╗██║   ██║██║██║   ██║
+ ███████║███████╗██║  ██║╚██████╔╝██║╚██████╔╝
+ ╚══════╝╚══════╝╚═╝  ╚═╝ ╚═════╝ ╚═╝ ╚═════╝
+  ███╗   ██╗██╗ ██████╗ ██████╗ ██╗      █████╗ ███████╗
+  ████╗  ██║██║██╔════╝██╔═══██╗██║     ██╔══██╗██╔════╝
+  ██╔██╗ ██║██║██║     ██║   ██║██║     ███████║███████╗
+  ██║╚██╗██║██║██║     ██║   ██║██║     ██╔══██║╚════██║
+  ██║ ╚████║██║╚██████╗╚██████╔╝███████╗██║  ██║███████║
+  ╚═╝  ╚═══╝╚═╝ ╚═════╝ ╚═════╝ ╚══════╝╚═╝  ╚═╝╚══════╝
+        </pre>
+
+        <div class="system-info">
+          <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">neofetch</span>
+          <div class="neofetch-block">
+            <div class="neofetch-left">
+              <pre class="mini-ascii">
+    .--.
+   |o_o |
+   |:_/ |
+  //   \ \
+ (|     | )
+/'\_   _/`\
+\___)=(___/
+              </pre>
+            </div>
+            <div class="neofetch-right">
+              <div class="info-line"><span class="info-label">👤 User:</span> Sergio Nicolás Bravo</div>
+              <div class="info-line"><span class="info-label">💼 Role:</span> SysAdmin & Cloud Engineer</div>
+              <div class="info-line"><span class="info-label">📍 Location:</span> Murcia, España</div>
+              <div class="info-line"><span class="info-label">🗣️ Languages:</span> Español (Nativo) | English (B2)</div>
+              <div class="info-line"><span class="info-label">🎓 Education:</span> ASIR + Ing. Informática (UNED)</div>
+              <div class="info-line"><span class="info-label">⏱️ Uptime:</span> <span id="uptime">loading...</span></div>
+              <div class="color-blocks">
+                <span class="cb cb1"></span><span class="cb cb2"></span><span class="cb cb3"></span><span class="cb cb4"></span><span class="cb cb5"></span><span class="cb cb6"></span><span class="cb cb7"></span><span class="cb cb8"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SECTIONS -->
+        <!-- ABOUT -->
+        <section id="section-about" class="section active">
+          <div class="command-line">
+            <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">cat about.txt</span>
+          </div>
+          <div class="section-content typing-target">
+            <p class="about-paragraph">
+              Técnico Superior en Administración de Sistemas Informáticos en Red,
+              actualmente cursando el Grado en Ingeniería Informática en la UNED.
+            </p>
+            <p class="about-paragraph">
+              Apasionado por la infraestructura cloud, la automatización y la
+              ciberseguridad. Con experiencia práctica en entornos empresariales
+              desplegando infraestructura en <span class="highlight">Azure con Terraform</span>,
+              implementando stacks de <span class="highlight">observabilidad</span> (Prometheus, Grafana, Loki, Centreon)
+              y automatizando flujos con <span class="highlight">n8n</span>.
+            </p>
+            <p class="about-paragraph">
+              Busco aportar valor en equipos que trabajen con tecnologías cloud,
+              DevOps y seguridad, combinando pensamiento analítico con una fuerte
+              capacidad de aprendizaje y adaptación.
+            </p>
+          </div>
+        </section>
+
+        <!-- EXPERIENCE -->
+        <section id="section-experience" class="section">
+          <div class="command-line">
+            <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">cat /var/log/experience.log</span>
+          </div>
+          <div class="section-content">
+            <div class="timeline">
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <div class="job-header">
+                    <span class="job-title">Prácticas — Cloud & Observabilidad</span>
+                    <span class="job-date">[2026 · 500h]</span>
+                  </div>
+                  <div class="job-company">
+                    <span class="company-icon">🏢</span> Capgemini
+                  </div>
+                  <ul class="job-tasks">
+                    <li><span class="bullet">▸</span> Despliegue de infraestructura cloud en <span class="highlight">Azure</span> con <span class="highlight">Terraform</span> (IaC)</li>
+                    <li><span class="bullet">▸</span> Implementación de observabilidad: <span class="highlight">Centreon</span>, <span class="highlight">Prometheus</span>, <span class="highlight">Loki</span>, <span class="highlight">Grafana</span></li>
+                    <li><span class="bullet">▸</span> Automatización de procesos con <span class="highlight">n8n</span></li>
+                  </ul>
+                  <div class="tech-tags">
+                    <span class="tag tag-azure">Azure</span>
+                    <span class="tag tag-terraform">Terraform</span>
+                    <span class="tag tag-grafana">Grafana</span>
+                    <span class="tag tag-prometheus">Prometheus</span>
+                    <span class="tag tag-n8n">n8n</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="timeline-item">
+                <div class="timeline-marker"></div>
+                <div class="timeline-content">
+                  <div class="job-header">
+                    <span class="job-title">Prácticas — SysAdmin</span>
+                    <span class="job-date">[2024 · 100h]</span>
+                  </div>
+                  <div class="job-company">
+                    <span class="company-icon">🏢</span> SolucionBase S.L.
+                  </div>
+                  <ul class="job-tasks">
+                    <li><span class="bullet">▸</span> Soporte en administración de sistemas</li>
+                    <li><span class="bullet">▸</span> Configuración de redes</li>
+                    <li><span class="bullet">▸</span> Resolución de incidencias técnicas</li>
+                  </ul>
+                  <div class="tech-tags">
+                    <span class="tag tag-linux">Linux</span>
+                    <span class="tag tag-windows">Windows</span>
+                    <span class="tag tag-network">Networking</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- EDUCATION -->
+        <section id="section-education" class="section">
+          <div class="command-line">
+            <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">cat education.dat</span>
+          </div>
+          <div class="section-content">
+            <div class="edu-cards">
+              <div class="edu-card">
+                <div class="edu-icon">🎓</div>
+                <div class="edu-info">
+                  <div class="edu-title">Grado en Ingeniería Informática</div>
+                  <div class="edu-school">UNED — Universidad Nacional de Educación a Distancia</div>
+                  <div class="edu-year">2026 – Actualidad <span class="badge badge-active">EN CURSO</span></div>
+                  <div class="edu-level">Nivel: MECES 1 (EQF 5)</div>
+                </div>
+              </div>
+              <div class="edu-card">
+                <div class="edu-icon">📚</div>
+                <div class="edu-info">
+                  <div class="edu-title">Técnico Superior en Administración de Sistemas Informáticos en Red (ASIR)</div>
+                  <div class="edu-school">IES Aljada</div>
+                  <div class="edu-year">Completado</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- SKILLS -->
+        <section id="section-skills" class="section">
+          <div class="command-line">
+            <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">cat /etc/skills.conf</span>
+          </div>
+          <div class="section-content">
+            <div class="skills-grid">
+              <div class="skill-category">
+                <div class="skill-cat-header">
+                  <span class="cat-icon">☁️</span> Cloud & Infraestructura (IaC)
+                </div>
+                <div class="skill-bars">
+                  <div class="skill-item">
+                    <span class="skill-name">Microsoft Azure</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Terraform</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">n8n (Automatización)</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-category">
+                <div class="skill-cat-header">
+                  <span class="cat-icon">📊</span> Observabilidad & Monitorización
+                </div>
+                <div class="skill-bars">
+                  <div class="skill-item">
+                    <span class="skill-name">Grafana</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Prometheus</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Centreon</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Loki</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-category">
+                <div class="skill-cat-header">
+                  <span class="cat-icon">🖥️</span> Sistemas & Redes
+                </div>
+                <div class="skill-bars">
+                  <div class="skill-item">
+                    <span class="skill-name">Linux</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="85"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Windows Server / AD</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Networking (CCNA)</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="75"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">VMware / VirtualBox</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="80"></div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="skill-category">
+                <div class="skill-cat-header">
+                  <span class="cat-icon">🔒</span> Programación & Seguridad
+                </div>
+                <div class="skill-bars">
+                  <div class="skill-item">
+                    <span class="skill-name">Python</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">PHP</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="60"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Kali Linux / Pentesting</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Wireshark / Nmap</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="70"></div></div>
+                  </div>
+                  <div class="skill-item">
+                    <span class="skill-name">Docker</span>
+                    <div class="skill-bar"><div class="skill-fill" data-level="65"></div></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Soft skills -->
+            <div class="command-line" style="margin-top: 1.5rem;">
+              <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">cat soft_skills.md</span>
+            </div>
+            <div class="soft-skills">
+              <span class="soft-tag">🧠 Pensamiento analítico</span>
+              <span class="soft-tag">🤝 Trabajo en equipo</span>
+              <span class="soft-tag">💬 Comunicación técnica</span>
+              <span class="soft-tag">🚀 Aprendizaje rápido</span>
+              <span class="soft-tag">⏰ Gestión del tiempo</span>
+              <span class="soft-tag">💡 Proactividad</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- CERTS -->
+        <section id="section-certs" class="section">
+          <div class="command-line">
+            <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">gpg --list-keys certs/</span>
+          </div>
+          <div class="section-content">
+            <div class="certs-grid">
+              <div class="cert-card">
+                <div class="cert-icon">🛡️</div>
+                <div class="cert-info">
+                  <div class="cert-title">Certificado de Profesionalidad en Seguridad Informática</div>
+                  <div class="cert-issuer">DEFOIN</div>
+                  <div class="cert-meta">2024 · 500 horas</div>
+                </div>
+              </div>
+              <div class="cert-card">
+                <div class="cert-icon">🤖</div>
+                <div class="cert-info">
+                  <div class="cert-title">Certificado en Inteligencia Artificial</div>
+                  <div class="cert-issuer">Formación Especializada</div>
+                  <div class="cert-meta">2025 · 60 horas</div>
+                </div>
+              </div>
+              <div class="cert-card">
+                <div class="cert-icon">☁️</div>
+                <div class="cert-info">
+                  <div class="cert-title">Microsoft Azure Fundamentals (AZ-900)</div>
+                  <div class="cert-issuer">Microsoft</div>
+                  <div class="cert-meta">Formación técnica especializada</div>
+                </div>
+              </div>
+              <div class="cert-card">
+                <div class="cert-icon">🔐</div>
+                <div class="cert-info">
+                  <div class="cert-title">Security, Compliance & Identity (SC-900)</div>
+                  <div class="cert-issuer">Microsoft</div>
+                  <div class="cert-meta">Formación técnica especializada</div>
+                </div>
+              </div>
+              <div class="cert-card">
+                <div class="cert-icon">🌐</div>
+                <div class="cert-info">
+                  <div class="cert-title">CCNA — Redes</div>
+                  <div class="cert-issuer">Cisco</div>
+                  <div class="cert-meta">Formación técnica especializada</div>
+                </div>
+              </div>
+              <div class="cert-card">
+                <div class="cert-icon">🐳</div>
+                <div class="cert-info">
+                  <div class="cert-title">Docker — Contenedores</div>
+                  <div class="cert-issuer">Formación Especializada</div>
+                  <div class="cert-meta">Formación técnica especializada</div>
+                </div>
+              </div>
+              <div class="cert-card">
+                <div class="cert-icon">📋</div>
+                <div class="cert-info">
+                  <div class="cert-title">GDPR — Cumplimiento Normativo</div>
+                  <div class="cert-issuer">Formación Especializada</div>
+                  <div class="cert-meta">Formación técnica especializada</div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- CONTACT -->
+        <section id="section-contact" class="section">
+          <div class="command-line">
+            <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text">./contact.sh</span>
+          </div>
+          <div class="section-content">
+            <div class="contact-grid">
+              <a href="mailto:sergionicobravo@gmail.com" class="contact-card" target="_blank">
+                <div class="contact-icon">📧</div>
+                <div class="contact-label">Email</div>
+                <div class="contact-value">sergionicobravo@gmail.com</div>
+              </a>
+              <a href="https://www.linkedin.com/in/sergio-nicol%C3%A1s-bravo-35593b327/" class="contact-card" target="_blank">
+                <div class="contact-icon">💼</div>
+                <div class="contact-label">LinkedIn</div>
+                <div class="contact-value">/in/sergio-nicolás-bravo</div>
+              </a>
+              <a href="tel:+34625392536" class="contact-card" target="_blank">
+                <div class="contact-icon">📱</div>
+                <div class="contact-label">Teléfono</div>
+                <div class="contact-value">+34 625 392 536</div>
+              </a>
+              <a href="https://github.com/Nico538s" class="contact-card" id="github-link" target="_blank">
+                <div class="contact-icon">🐙</div>
+                <div class="contact-label">GitHub</div>
+                <div class="contact-value">github.com/Nico538s</div>
+              </a>
+            </div>
+            <div class="contact-terminal">
+              <div class="command-line">
+                <span class="prompt">sergio@portfolio:~$</span> <span class="cmd-text typing-effect" id="contact-typing">echo "¡Gracias por visitar mi portfolio! No dudes en contactarme."</span>
+              </div>
+              <p class="contact-output">¡Gracias por visitar mi portfolio! No dudes en contactarme. 🚀</p>
+            </div>
+          </div>
+        </section>
+      </div>
+
+      <!-- Interactive input -->
+      <div class="terminal-input-line">
+        <span class="prompt">sergio@portfolio:~$</span>
+        <input type="text" id="terminal-input" class="terminal-input" placeholder="Escribe 'help' para ver los comandos..." autocomplete="off" spellcheck="false">
+        <span class="cursor-block">█</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Matrix rain canvas (background) -->
+  <canvas id="matrix-canvas"></canvas>
+
+  <script src="script.js"></script>
+</body>
+</html>
